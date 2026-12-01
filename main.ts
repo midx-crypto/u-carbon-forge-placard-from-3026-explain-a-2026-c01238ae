@@ -9,4 +9,8 @@ const PLACARD =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Gate: the placard must stay one sentence, 1-1000 chars, no embedded newline.
+if (PLACARD.length < 1 || PLACARD.length > 1000 || PLACARD.includes("\n")) {
+  throw new Error(`placard gate failed: ${PLACARD.length} chars`);
+}
 writeFileSync(`${outDir}/entry.txt`, PLACARD, "utf8");
